@@ -7,6 +7,7 @@ import json
 import logging
 import sys
 import os
+import time
 
 from apscheduler.schedulers.blocking import BlockingScheduler
 
@@ -54,8 +55,11 @@ def main() -> int:
         try:
             smart_scheduler.start()
             # 保持程序运行
-            import signal
-            signal.pause()  # 等待信号
+            # import signal
+            # signal.pause()  # 等待信号
+             # Windows 等价写法：无限循环+短暂休眠（不占用满CPU）
+            while True:
+                time.sleep(1)  # 休眠1秒，可根据需要调整（比如0.5）
         except KeyboardInterrupt:
             smart_scheduler.stop()
             logging.info("智能调度器已停止")
